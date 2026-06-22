@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Flight · GIS Timemachine{% endblock %}
+
+{% block content %}
+<section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+  <p class="mb-4 text-sm">
+    <a href="/flights" class="text-slate-500">← All flights</a>
+  </p>
+  <h2 class="mb-4 text-xl font-medium">Flight</h2>
+  <dl class="text-sm">
+    <div class="mb-4">
+      <dt class="text-slate-500">Location</dt>
+      <dd class="font-medium">
+        <a href="/locations/{{ flight.location_id }}">{{ location_name }}</a>
+        <span class="text-slate-500">({{ timezone }})</span>
+      </dd>
+    </div>
+    <div class="mb-4">
+      <dt class="text-slate-500">Local time</dt>
+      <dd class="font-medium">{{ flight_date_time_local }}</dd>
+    </div>
+    <div class="mb-4">
+      <dt class="text-slate-500">UTC</dt>
+      <dd>{{ flight.flight_date_time.strftime("%Y-%m-%d %H:%M UTC") }}</dd>
+    </div>
+    <div>
+      <dt class="text-slate-500">ID</dt>
+      <dd class="text-slate-400">{{ flight.id }}</dd>
+    </div>
+  </dl>
+</section>
+{% endblock %}
