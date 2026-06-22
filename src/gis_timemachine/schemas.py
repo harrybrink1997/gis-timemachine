@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -14,7 +15,7 @@ class LocationCreate(BaseModel):
 class LocationRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: int
+    id: UUID
     name: str
     lon: float
     lat: float
@@ -23,15 +24,15 @@ class LocationRead(BaseModel):
 
 
 class FlightCreate(BaseModel):
-    location_id: int
+    location_id: UUID
     flight_date_time: datetime
 
 
 class FlightRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: int
-    location_id: int
+    id: UUID
+    location_id: UUID
     location_name: str
     timezone: str
     flight_date_time_local: str

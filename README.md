@@ -6,7 +6,7 @@ Local-only web app skeleton using FastAPI, htmx, Jinja2, SQLite/SpatiaLite, and 
 
 - **uv** — package manager
 - **FastAPI + uvicorn** — web server
-- **htmx + Jinja2** — frontend
+- **htmx + Jinja2 + Tailwind CSS** — frontend
 - **SQLAlchemy ORM + SQLite/SpatiaLite** — database with GeoAlchemy2 geometry columns
 - **Pydantic** — schemas and settings
 - **Alembic** — migrations
@@ -15,10 +15,19 @@ Local-only web app skeleton using FastAPI, htmx, Jinja2, SQLite/SpatiaLite, and 
 
 ```bash
 uv sync
+npm install
+npm run css:build
+uv run alembic upgrade head
 uv run gis-timemachine
 ```
 
 Open http://127.0.0.1:8765
+
+Rebuild CSS after template changes:
+
+```bash
+npm run css:build    # or npm run css:watch while developing
+```
 
 Apply migrations before first run (and after model changes):
 
@@ -66,7 +75,7 @@ src/gis_timemachine/
   timezone_utils.py    # timezonefinder + UTC/local conversion
   web.py               # FastAPI routes
   templates/           # Jinja2 templates
-  static/              # htmx + CSS
+  static/              # htmx, Tailwind input.css, compiled styles.css
   migrations/          # Alembic migrations
 docs/
   UPDATES_AND_MIGRATIONS.md

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GIS Timemachine{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/htmx.min.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold tracking-tight">GIS Timemachine</h1>
+      <p class="text-sm text-slate-500">v{{ version }}</p>
+    </header>
+    <main class="space-y-6">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

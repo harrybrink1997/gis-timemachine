@@ -1,8 +1,8 @@
-"""create locations and flights
+"""create locations and flights with uuid v7 ids
 
-Revision ID: d9e916b59d35
+Revision ID: 41fe34f7f5e8
 Revises:
-Create Date: 2026-06-23 06:32:53.030624
+Create Date: 2026-06-23 06:59:12.072277
 
 """
 
@@ -12,7 +12,7 @@ from alembic import op
 import geoalchemy2
 import sqlalchemy as sa
 
-revision: str = "d9e916b59d35"
+revision: str = "41fe34f7f5e8"
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -22,7 +22,7 @@ def upgrade() -> None:
     op.execute("SELECT InitSpatialMetaData(1)")
     op.create_table(
         "locations",
-        sa.Column("id", sa.Integer(), autoincrement=True, nullable=False),
+        sa.Column("id", sa.Uuid(), nullable=False),
         sa.Column("name", sa.String(length=255), nullable=False),
         sa.Column(
             "point",
@@ -47,8 +47,8 @@ def upgrade() -> None:
     )
     op.create_table(
         "flights",
-        sa.Column("id", sa.Integer(), autoincrement=True, nullable=False),
-        sa.Column("location_id", sa.Integer(), nullable=False),
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("location_id", sa.Uuid(), nullable=False),
         sa.Column("flight_date_time", sa.DateTime(timezone=True), nullable=False),
         sa.Column(
             "created_at",

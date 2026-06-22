@@ -6,6 +6,7 @@ import webbrowser
 import uvicorn
 
 from gis_timemachine.config import get_settings
+from gis_timemachine.db_check import ensure_database_ready
 from gis_timemachine.paths import data_dir
 from gis_timemachine.web import create_app
 
@@ -15,6 +16,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 def main() -> None:
     settings = get_settings()
     data_dir()
+    ensure_database_ready()
 
     url = f"http://{settings.host}:{settings.port}"
     if settings.open_browser:
