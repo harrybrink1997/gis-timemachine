@@ -398,7 +398,7 @@ On next startup, `apply_pending_update()` performed `os.replace(new_binary, exec
 
 After removal, the simplified app:
 
-1. **Runs `alembic upgrade head` automatically on every startup** — no confirmation gate, no `/migrate` page.
+1. **Migrations are manual only** — run `uv run alembic upgrade head` yourself; no auto-run on startup, no confirmation gate, no `/migrate` page.
 2. **No in-app update UI** — no GitHub API calls, no restart/swap logic.
 3. **No PyInstaller spec** — dev-only `uv run gis-timemachine`.
 4. **`paths.py` simplified** — always uses package directory and project root (no frozen/`_MEIPASS` branching).
