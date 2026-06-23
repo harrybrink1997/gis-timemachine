@@ -1,0 +1,10 @@
+<li id="<%= dom_id(flight) %>" class="py-2 text-sm">
+  <%= link_to flight_path(flight), class: "font-medium text-slate-900" do %>
+    <% if show_location && flight.location %>
+      <%= flight.location.name %>
+      <span class="text-slate-700 font-normal"> — <%= flight.formatted_local_time %></span>
+    <% else %>
+      <%= flight.formatted_local_time %>
+    <% end %>
+  <% end %>
+</li>

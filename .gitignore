@@ -1,17 +1,52 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+# See https://help.github.com/articles/ignoring-files for more about ignoring files.
 
-# Virtual environments
-.venv
+# Bundler
+/.bundle
+/vendor/bundle
 
-# Node
-node_modules/
+# Environment / secrets
+/.env*
+!/.env*.erb
+/config/master.key
+/config/credentials/*.key
 
-# Local data
-app.db
-*.db-journal
+# Logs and temp files
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/.keep
+/tmp/cache/*
+!/tmp/cache/.keep
+/tmp/sockets/*
+!/tmp/sockets/.keep
+
+# Uploaded files and local Active Storage
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# Compiled assets
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/assets
+
+# JavaScript dependencies (if added later)
+/node_modules
+
+# Test / coverage artifacts
+/coverage/
+/spec/tmp
+
+# OS / editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# asdf local overrides (optional per-developer)
+# .tool-versions

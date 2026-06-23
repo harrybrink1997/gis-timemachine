@@ -1,0 +1,28 @@
+<%= turbo_stream.prepend "locations" do %>
+  <%= render LocationRowComponent.new(location: @location) %>
+<% end %>
+
+<%= turbo_stream.remove "locations_empty" %>
+
+<%= turbo_stream.update "location_form" do %>
+  <%= form_with model: Location.new, url: locations_path, class: "mb-4 flex flex-wrap gap-2", data: { controller: "geolocate" } do |form| %>
+    <%= form.text_field :name, placeholder: "Location name", required: true,
+        class: "min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+
+    <%= form.number_field :lon, step: :any, placeholder: "Longitude", required: true,
+        data: { geolocate_target: "lon" },
+        class: "w-36 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+
+    <%= form.number_field :lat, step: :any, placeholder: "Latitude", required: true,
+        data: { geolocate_target: "lat" },
+        class: "w-36 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+
+    <button type="button" data-action="geolocate#locate"
+        class="rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
+      Use my location
+    </button>
+
+    <%= form.submit "Add location",
+        class: "rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700" %>
+  <% end %>
+<% end %>

@@ -1,0 +1,16 @@
+<% content_for :title, "Dashboard · GIS Timemachine" %>
+
+<section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+  <h2 class="mb-2 text-xl font-medium">Dashboard</h2>
+  <p class="mb-4 text-sm text-slate-500">Overview and shortcuts will live here.</p>
+  <ul class="divide-y divide-slate-100 text-sm">
+    <li class="py-2">
+      <%= link_to "Locations", locations_path, class: "font-medium text-slate-900" %>
+      <span class="text-slate-500"> — manage places and record flights</span>
+    </li>
+    <li class="py-2">
+      <%= link_to "Flights", flights_path, class: "font-medium text-slate-900" %>
+      <span class="text-slate-500"> — view all flights</span>
+    </li>
+  </ul>
+</section>

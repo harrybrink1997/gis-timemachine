@@ -1,0 +1,25 @@
+<% content_for :title, "New flight · #{@location.name} · GIS Timemachine" %>
+
+<section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+  <p class="mb-4 text-sm">
+    <%= link_to "← #{@location.name}", @location, class: "text-slate-500" %>
+  </p>
+  <h2 class="mb-1 text-xl font-medium">New flight</h2>
+  <p class="mb-4 text-sm text-slate-500">
+    <%= @location.name %> (<%= @location.timezone %>) — time is entered in local timezone and stored as UTC.
+  </p>
+
+  <%= form_with model: @flight, url: location_flights_path(@location), class: "flex flex-wrap gap-2" do |form| %>
+    <% if @flight.errors.any? %>
+      <div class="w-full rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <%= @flight.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+
+    <%= form.datetime_local_field :flight_date_time, required: true,
+        class: "min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+
+    <%= form.submit "Save flight",
+        class: "rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700" %>
+  <% end %>
+</section>

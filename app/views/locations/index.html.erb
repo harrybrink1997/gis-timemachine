@@ -1,0 +1,45 @@
+<% content_for :title, "Locations · GIS Timemachine" %>
+
+<section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+  <h2 class="mb-4 text-xl font-medium">Locations</h2>
+
+  <%= turbo_frame_tag "location_form" do %>
+    <%= form_with model: @location, url: locations_path, class: "mb-4 flex flex-wrap gap-2", data: { controller: "geolocate" } do |form| %>
+      <% if @location.errors.any? %>
+        <div class="w-full rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <%= @location.errors.full_messages.to_sentence %>
+        </div>
+      <% end %>
+
+      <%= form.text_field :name, placeholder: "Location name", required: true,
+          class: "min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+
+      <%= form.number_field :lon, step: :any, placeholder: "Longitude", required: true,
+          data: { geolocate_target: "lon" },
+          class: "w-36 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+
+      <%= form.number_field :lat, step: :any, placeholder: "Latitude", required: true,
+          data: { geolocate_target: "lat" },
+          class: "w-36 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+
+      <button type="button" data-action="geolocate#locate"
+          class="rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
+        Use my location
+      </button>
+
+      <%= form.submit "Add location",
+          class: "rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700" %>
+    <% end %>
+  <% end %>
+
+  <%= turbo_frame_tag "locations_list" do %>
+    <ul id="locations" class="divide-y divide-slate-100">
+      <% @locations.each do |location| %>
+        <%= render LocationRowComponent.new(location: location) %>
+      <% end %>
+    </ul>
+    <% if @locations.empty? %>
+      <p id="locations_empty" class="text-sm text-slate-500">No locations yet.</p>
+    <% end %>
+  <% end %>
+</section>

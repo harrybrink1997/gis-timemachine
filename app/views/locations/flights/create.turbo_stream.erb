@@ -1,0 +1,5 @@
+<%= turbo_stream.prepend "flights" do %>
+  <%= render FlightRowComponent.new(flight: @flight, show_location: false) %>
+<% end %>
+
+<%= turbo_stream.remove "flights_empty" %>

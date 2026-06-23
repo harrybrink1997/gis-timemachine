@@ -1,0 +1,21 @@
+<dl class="text-sm">
+  <div class="mb-4">
+    <dt class="text-slate-500">Location</dt>
+    <dd class="font-medium">
+      <%= link_to flight.location.name, location_path(flight.location) %>
+      <span class="text-slate-500">(<%= flight.location.timezone %>)</span>
+    </dd>
+  </div>
+  <div class="mb-4">
+    <dt class="text-slate-500">Local time</dt>
+    <dd class="font-medium"><%= flight.formatted_local_time %></dd>
+  </div>
+  <div class="mb-4">
+    <dt class="text-slate-500">UTC</dt>
+    <dd><%= flight.flight_date_time.utc.strftime("%Y-%m-%d %H:%M UTC") %></dd>
+  </div>
+  <div>
+    <dt class="text-slate-500">ID</dt>
+    <dd class="text-slate-400"><%= flight.id %></dd>
+  </div>
+</dl>

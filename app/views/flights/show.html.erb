@@ -1,0 +1,9 @@
+<% content_for :title, "Flight · GIS Timemachine" %>
+
+<section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+  <p class="mb-4 text-sm">
+    <%= link_to "← All flights", flights_path, class: "text-slate-500" %>
+  </p>
+  <h2 class="mb-4 text-xl font-medium">Flight</h2>
+  <%= render FlightDetailsComponent.new(flight: @flight) %>
+</section>
